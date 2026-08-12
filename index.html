@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="FoodSafe supplier query management platform">
+
+    <title>FoodSafe QA | Supplier Queries</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">F</div>
+
+            <div>
+                <h2>FoodSafe</h2>
+                <span>QA PLATFORM</span>
+            </div>
+        </div>
+
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <button class="nav-item active"
+                    onclick="showPage('suppliers', this)">
+                <span class="nav-icon">▦</span>
+                <span>Suppliers</span>
+            </button>
+
+
+            <button class="nav-item"
+                    onclick="showPage('new-query', this)">
+                <span class="nav-icon">＋</span>
+                <span>Raise Query</span>
+            </button>
+
+
+            <button class="nav-item"
+                    onclick="showPage('queries', this)">
+                <span class="nav-icon">✓</span>
+                <span>Query Status</span>
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-help">
+
+            <div class="help-icon">?</div>
+
+            <div>
+                <strong>Need help?</strong>
+                <span>Contact QA support</span>
+            </div>
+
+        </div>
+
+
+        <div class="user-profile">
+
+            <div class="avatar">QM</div>
+
+            <div>
+                <strong>QA Manager</strong>
+                <span>Food Safety Team</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+
+        <!-- ================= SUPPLIER PAGE ================= -->
+
+        <section id="suppliers"
+                 class="page active-page"
+                 aria-labelledby="supplier-title">
+
+
+            <div class="breadcrumb">
+                <span>Home</span>
+                <span>›</span>
+                <strong>Suppliers</strong>
+            </div>
+
+
+            <header class="page-header">
+
+                <div>
+                    <span class="eyebrow">SUPPLIER MANAGEMENT</span>
+
+                    <h1 id="supplier-title">
+                        Suppliers
+                    </h1>
+
+                    <p>
+                        Monitor supplier queries and food safety follow-ups.
+                    </p>
+                </div>
+
+
+                <button class="primary-btn"
+                        onclick="openNewQuery()">
+
+                    <span>＋</span>
+                    Raise New Query
+
+                </button>
+
+            </header>
+
+
+
+            <!-- SUMMARY -->
+
+            <div class="summary-grid">
+
+
+                <article class="summary-card">
+
+                    <div class="summary-icon blue">
+                        Q
+                    </div>
+
+                    <div>
+                        <span>Open Queries</span>
+                        <strong>6</strong>
+                        <small>Across all suppliers</small>
+                    </div>
+
+                </article>
+
+
+                <article class="summary-card">
+
+                    <div class="summary-icon orange">
+                        !
+                    </div>
+
+                    <div>
+                        <span>Pending Response</span>
+                        <strong>4</strong>
+                        <small>Waiting for suppliers</small>
+                    </div>
+
+                </article>
+
+
+                <article class="summary-card">
+
+                    <div class="summary-icon green">
+                        ✓
+                    </div>
+
+                    <div>
+                        <span>Resolved</span>
+                        <strong>23</strong>
+                        <small>This month</small>
+                    </div>
+
+                </article>
+
+
+                <article class="summary-card attention-card">
+
+                    <div class="summary-icon red">
+                        !
+                    </div>
+
+                    <div>
+                        <span>Needs Attention</span>
+                        <strong>2</strong>
+                        <small>Requires QA action</small>
+                    </div>
+
+                </article>
+
+            </div>
+
+
+
+            <!-- NEEDS ATTENTION -->
+
+            <div class="attention-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Needs Attention</h2>
+
+                        <p>
+                            Queries that may require follow-up.
+                        </p>
+                    </div>
+
+                    <span class="attention-count">
+                        2 items
+                    </span>
+
+                </div>
+
+
+                <div class="attention-grid">
+
+
+                    <article class="attention-item">
+
+                        <div class="attention-top">
+
+                            <div>
+                                <strong>
+                                    FreshFarm Foods
+                                </strong>
+
+                                <span>
+                                    Allergen Information
+                                </span>
+                            </div>
+
+                            <span class="priority high">
+                                High Priority
+                            </span>
+
+                        </div>
+
+
+                        <p>
+                            Supplier response has been pending
+                            for 5 days.
+                        </p>
+
+
+                        <button class="text-btn"
+                                onclick="showPage('queries')">
+
+                            View Query →
+
+                        </button>
+
+                    </article>
+
+
+
+                    <article class="attention-item">
+
+                        <div class="attention-top">
+
+                            <div>
+                                <strong>
+                                    NatureSupply
+                                </strong>
+
+                                <span>
+                                    Ingredient Safety
+                                </span>
+                            </div>
+
+                            <span class="priority medium">
+                                Medium Priority
+                            </span>
+
+                        </div>
+
+
+                        <p>
+                            Supplier response is due tomorrow.
+                        </p>
+
+
+                        <button class="text-btn"
+                                onclick="showPage('queries')">
+
+                            View Query →
+
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SUPPLIER LIST -->
+
+            <div class="section-heading supplier-heading">
+
+                <div>
+                    <h2>Supplier Overview</h2>
+
+                    <p>
+                        View current query activity by supplier.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="searchSupplier"
+                        aria-label="Search suppliers"
+                        placeholder="Search suppliers..."
+                        oninput="searchSuppliers()">
+
+                </div>
+
+
+                <select id="statusFilter"
+                        aria-label="Filter suppliers by status"
+                        onchange="filterSuppliers()">
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="pending">
+                        Pending
+                    </option>
+
+                    <option value="resolved">
+                        Resolved
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <div class="card table-card">
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                        <tr>
+
+                            <th>Supplier</th>
+                            <th>Contact</th>
+                            <th>Open</th>
+                            <th>Resolved</th>
+                            <th>Latest Query</th>
+                            <th>Status</th>
+
+                        </tr>
+
+                        </thead>
+
+
+                        <tbody id="supplierTable">
+
+
+                        <tr data-status="pending">
+
+                            <td>
+                                <strong>
+                                    FreshFarm Foods
+                                </strong>
+
+                                <span class="sub-text">
+                                    Supplier ID: SF-102
+                                </span>
+                            </td>
+
+                            <td>Sarah Miller</td>
+
+                            <td>
+                                <span class="number orange-text">
+                                    2
+                                </span>
+                            </td>
+
+                            <td>5</td>
+
+                            <td>
+                                Allergen information
+                            </td>
+
+                            <td>
+                                <span class="status pending">
+                                    <span>●</span>
+                                    Pending
+                                </span>
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr data-status="pending">
+
+                            <td>
+                                <strong>
+                                    GreenHarvest
+                                </strong>
+
+                                <span class="sub-text">
+                                    Supplier ID: GH-204
+                                </span>
+                            </td>
+
+                            <td>John Carter</td>
+
+                            <td>
+                                <span class="number orange-text">
+                                    1
+                                </span>
+                            </td>
+
+                            <td>8</td>
+
+                            <td>
+                                Certificate renewal
+                            </td>
+
+                            <td>
+                                <span class="status pending">
+                                    <span>●</span>
+                                    Pending
+                                </span>
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr data-status="resolved">
+
+                            <td>
+                                <strong>
+                                    PureFoods Ltd
+                                </strong>
+
+                                <span class="sub-text">
+                                    Supplier ID: PF-310
+                                </span>
+                            </td>
+
+                            <td>Emma Wilson</td>
+
+                            <td>
+                                <span class="number green-text">
+                                    0
+                                </span>
+                            </td>
+
+                            <td>6</td>
+
+                            <td>
+                                Ingredient verification
+                            </td>
+
+                            <td>
+                                <span class="status resolved">
+                                    <span>✓</span>
+                                    Resolved
+                                </span>
+                            </td>
+
+                        </tr>
+
+
+
+                        <tr data-status="pending">
+
+                            <td>
+                                <strong>
+                                    NatureSupply
+                                </strong>
+
+                                <span class="sub-text">
+                                    Supplier ID: NS-118
+                                </span>
+                            </td>
+
+                            <td>David Lee</td>
+
+                            <td>
+                                <span class="number orange-text">
+                                    3
+                                </span>
+                            </td>
+
+                            <td>4</td>
+
+                            <td>
+                                Ingredient safety
+                            </td>
+
+                            <td>
+                                <span class="status pending">
+                                    <span>●</span>
+                                    Pending
+                                </span>
+                            </td>
+
+                        </tr>
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= NEW QUERY ================= -->
+
+        <section id="new-query"
+                 class="page"
+                 aria-labelledby="query-title">
+
+
+            <div class="breadcrumb">
+
+                <span>Home</span>
+                <span>›</span>
+                <span>Queries</span>
+                <span>›</span>
+                <strong>New Query</strong>
+
+            </div>
+
+
+            <header class="page-header">
+
+                <div>
+
+                    <span class="eyebrow">
+                        FOOD SAFETY FOLLOW-UP
+                    </span>
+
+                    <h1 id="query-title">
+                        Raise New Query
+                    </h1>
+
+                    <p>
+                        Ask a supplier for information needed
+                        for QA review.
+                    </p>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- STEP INDICATOR -->
+
+            <div class="steps">
+
+                <div class="step active">
+                    <span>1</span>
+                    <div>
+                        <strong>Query Details</strong>
+                        <small>Provide the information</small>
+                    </div>
+                </div>
+
+
+                <div class="step-line"></div>
+
+
+                <div class="step">
+                    <span>2</span>
+                    <div>
+                        <strong>Submit</strong>
+                        <small>Send to supplier</small>
+                    </div>
+                </div>
+
+
+                <div class="step-line"></div>
+
+
+                <div class="step">
+                    <span>3</span>
+                    <div>
+                        <strong>Track</strong>
+                        <small>Monitor response</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+            <div class="form-layout">
+
+
+                <div class="card form-card">
+
+
+                    <div class="form-section-title">
+
+                        <div class="form-section-icon">
+                            01
+                        </div>
+
+                        <div>
+                            <h2>Query Information</h2>
+
+                            <p>
+                                Fields marked with *
+                                are required.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="supplier">
+                            Supplier <span>*</span>
+                        </label>
+
+                        <select id="supplier">
+
+                            <option value="">
+                                Select supplier
+                            </option>
+
+                            <option>
+                                FreshFarm Foods
+                            </option>
+
+                            <option>
+                                GreenHarvest
+                            </option>
+
+                            <option>
+                                PureFoods Ltd
+                            </option>
+
+                            <option>
+                                NatureSupply
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="queryType">
+                            Query Type <span>*</span>
+                        </label>
+
+                        <select id="queryType">
+
+                            <option value="">
+                                Select query type
+                            </option>
+
+                            <option>
+                                Allergen Information
+                            </option>
+
+                            <option>
+                                Certificate
+                            </option>
+
+                            <option>
+                                Ingredient Safety
+                            </option>
+
+                            <option>
+                                Product Specification
+                            </option>
+
+                            <option>
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="product">
+                            Product / Ingredient <span>*</span>
+                        </label>
+
+                        <input
+                            id="product"
+                            type="text"
+                            placeholder="e.g. Tomato Sauce – 500ml">
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="question">
+                            Your Question <span>*</span>
+                        </label>
+
+                        <textarea
+                            id="question"
+                            maxlength="500"
+                            placeholder="Clearly describe the information you need from the supplier..."
+                        ></textarea>
+
+                        <small class="field-help">
+                            Be specific so the supplier can respond quickly.
+                        </small>
+
+                    </div>
+
+
+
+                    <div class="form-row">
+
+
+                        <div class="form-group">
+
+                            <label for="priority">
+                                Priority
+                            </label>
+
+                            <select id="priority">
+
+                                <option>
+                                    Low
+                                </option>
+
+                                <option selected>
+                                    Medium
+                                </option>
+
+                                <option>
+                                    High
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="attachment">
+                                Supporting Document
+                            </label>
+
+                            <input
+                                id="attachment"
+                                type="file"
+                                accept=".pdf,.doc,.docx,.jpg,.png">
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="form-actions">
+
+                        <button
+                            class="secondary-btn"
+                            onclick="showPage('suppliers')">
+
+                            Cancel
+
+                        </button>
+
+
+                        <button
+                            class="primary-btn"
+                            onclick="submitQuery()">
+
+                            Submit Query →
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FORM SIDE INFO -->
+
+                <aside class="info-card">
+
+                    <div class="info-icon">
+                        ✓
+                    </div>
+
+                    <h3>
+                        Before you submit
+                    </h3>
+
+                    <ul>
+
+                        <li>
+                            Check that the correct supplier is selected.
+                        </li>
+
+                        <li>
+                            Include the product or ingredient name.
+                        </li>
+
+                        <li>
+                            Keep the question clear and specific.
+                        </li>
+
+                    </ul>
+
+
+                    <div class="privacy-note">
+
+                        <strong>Food safety first</strong>
+
+                        <p>
+                            Supplier responses are tracked
+                            for QA review and follow-up.
+                        </p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= QUERY STATUS ================= -->
+
+        <section id="queries"
+                 class="page"
+                 aria-labelledby="status-title">
+
+
+            <div class="breadcrumb">
+
+                <span>Home</span>
+                <span>›</span>
+                <span>Queries</span>
+                <span>›</span>
+                <strong>Q-1042</strong>
+
+            </div>
+
+
+            <header class="page-header">
+
+                <div>
+
+                    <span class="eyebrow">
+                        QUERY TRACKING
+                    </span>
+
+                    <h1 id="status-title">
+                        Query #Q-1042
+                    </h1>
+
+                    <p>
+                        FreshFarm Foods · Allergen Information
+                    </p>
+
+                </div>
+
+
+                <span class="status pending large-status">
+
+                    <span>●</span>
+                    Pending Response
+
+                </span>
+
+            </header>
+
+
+
+            <!-- STATUS SUMMARY -->
+
+            <div class="status-banner">
+
+                <div class="status-banner-icon">
+                    !
+                </div>
+
+                <div>
+
+                    <strong>
+                        Waiting for supplier response
+                    </strong>
+
+                    <p>
+                        This query has been pending for
+                        <strong>5 days</strong>.
+                    </p>
+
+                </div>
+
+
+                <span class="priority high">
+                    High Priority
+                </span>
+
+            </div>
+
+
+
+            <div class="status-grid">
+
+
+                <!-- DETAILS -->
+
+                <div>
+
+
+                    <div class="card">
+
+                        <div class="card-heading">
+
+                            <h2>Query Details</h2>
+
+                            <span class="query-id">
+                                Q-1042
+                            </span>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <span>Supplier</span>
+
+                            <strong>
+                                FreshFarm Foods
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <span>Query Type</span>
+
+                            <strong>
+                                Allergen Information
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <span>Product</span>
+
+                            <strong>
+                                Tomato Sauce – 500ml
+                            </strong>
+
+                        </div>
+
+
+                        <div class="detail">
+
+                            <span>Submitted</span>
+
+                            <strong>
+                                Aug 12, 2026 · 09:20 AM
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="card">
+
+                        <h2>Your Question</h2>
+
+                        <p class="question">
+
+                            Please confirm whether this product
+                            contains any traces of peanuts
+                            or tree nuts.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- ACTIVITY -->
+
+                    <div class="card">
+
+                        <h2>Activity</h2>
+
+
+                        <div class="activity-item">
+
+                            <div class="activity-dot green"></div>
+
+                            <div>
+
+                                <strong>
+                                    Supplier notified
+                                </strong>
+
+                                <span>
+                                    Aug 12 · 09:21 AM
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="activity-item">
+
+                            <div class="activity-dot blue"></div>
+
+                            <div>
+
+                                <strong>
+                                    Query submitted
+                                </strong>
+
+                                <span>
+                                    Aug 12 · 09:20 AM
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- TIMELINE -->
+
+                <div class="card timeline-card">
+
+                    <h2>
+                        Query Progress
+                    </h2>
+
+
+                    <div class="timeline">
+
+
+                        <div class="timeline-item completed">
+
+                            <div class="timeline-dot">
+                                ✓
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Query Submitted
+                                </strong>
+
+                                <span>
+                                    Aug 12 · 09:20 AM
+                                </span>
+
+                                <p>
+                                    Query was submitted by
+                                    the QA manager.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="timeline-item completed">
+
+                            <div class="timeline-dot">
+                                ✓
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Supplier Notified
+                                </strong>
+
+                                <span>
+                                    Aug 12 · 09:21 AM
+                                </span>
+
+                                <p>
+                                    Supplier received the query.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="timeline-item current">
+
+                            <div class="timeline-dot">
+                                3
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Awaiting Response
+                                </strong>
+
+                                <span>
+                                    Current stage
+                                </span>
+
+                                <p>
+                                    Waiting for supplier response.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="timeline-item">
+
+                            <div class="timeline-dot">
+                                4
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Resolved
+                                </strong>
+
+                                <span>
+                                    Not completed
+                                </span>
+
+                                <p>
+                                    QA review will be completed
+                                    after the response.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- ================= TOAST ================= -->
+
+<div id="toast"
+     class="toast"
+     role="status"
+     aria-live="polite">
+
+    <span>✓</span>
+
+    <div>
+        <strong>Query submitted</strong>
+        <p>Q-1042 has been sent to the supplier.</p>
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
